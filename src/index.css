@@ -22,7 +22,7 @@
     --popover-foreground: 222 47% 11%;
 
     /* Blue theme */
-    --primary: 217 91% 60%;
+    --primary: 221 83% 53%;
     --primary-foreground: 0 0% 100%;
 
     --secondary: 210 40% 96.1%;
@@ -68,8 +68,8 @@
     --popover: 217 33% 17%; /* #1E293B */
     --popover-foreground: 210 40% 98%; /* #F1F5F9 */
 
-    --primary: 217 91% 60%; /* #3B82F6 */
-    --primary-foreground: 210 40% 98%; /* #F1F5F9 */
+    --primary: 217 91% 60%; /* #3B82F6 – light enough for text-primary on the dark background */
+    --primary-foreground: 222 47% 11%; /* #0F172A – dark text keeps buttons above 4.5:1 */
 
     --secondary: 215 25% 27%;
     --secondary-foreground: 210 40% 98%; /* #F1F5F9 */

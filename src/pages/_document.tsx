@@ -52,6 +52,11 @@ const webApplicationSchema = {
 // flash the wrong theme. Mirrors the logic in src/contexts/ThemeContext.tsx.
 const themeInitScript = `(function(){try{var t=localStorage.getItem('repo-explorer-theme')||'system';if(t==='system'){t=window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'}document.documentElement.classList.add(t)}catch(e){}})();`;
 
+// Injects the standard AdSense snippet
+// (<script async src=".../adsbygoogle.js?client=..." crossorigin="anonymous">)
+// once, on the first scroll / tap / key press / mouse move.
+const adsenseLoaderScript = (client: string) => `(function(){var ev=['scroll','pointerdown','keydown','touchstart','mousemove'],done=false;function load(){if(done)return;done=true;ev.forEach(function(e){removeEventListener(e,load)});var s=document.createElement('script');s.async=true;s.crossOrigin='anonymous';s.src='https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${client}';document.head.appendChild(s)}ev.forEach(function(e){addEventListener(e,load,{passive:true})})})();`;
+
 export default function Document() {
   // `lang` on <html> is set automatically by Next.js from the active locale
   return (
@@ -112,16 +117,16 @@ export default function Document() {
           <meta name="msvalidate.01" content={siteConfig.bingSiteVerification} />
         )}
 
-        {/* Google AdSense: site verification + Auto ads (only when a publisher ID is configured) */}
+        {/* Google AdSense: site verification + Auto ads (only when a publisher ID is configured).
+            The ad script is injected on the visitor's first interaction instead of during page
+            load: AdSense runs >1s of main-thread work, which otherwise dominates Total Blocking
+            Time on mobile. */}
         {siteConfig.adsenseClient && (
           <>
             <meta name="google-adsense-account" content={siteConfig.adsenseClient} />
             <script
-              async
-              src={`https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${siteConfig.adsenseClient}`}
-              crossOrigin="anonymous"
+              dangerouslySetInnerHTML={{ __html: adsenseLoaderScript(siteConfig.adsenseClient) }}
             />
-            <link rel="preconnect" href="https://pagead2.googlesyndication.com" />
           </>
         )}
 

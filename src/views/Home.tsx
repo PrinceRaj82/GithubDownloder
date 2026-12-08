@@ -89,7 +89,6 @@ export default function Index() {
                     <Button
                       size="lg"
                       className="gap-1 bg-primary hover:bg-primary/90 hover-lift"
-                      aria-label={t.home.getStartedAria}
                     >
                       <Download className="h-4 w-4" aria-hidden="true" />
                       {t.home.getStarted}
@@ -103,7 +102,6 @@ export default function Index() {
                       <Link
                         href="/guide"
                         className="gap-1"
-                        aria-label={t.home.learnHowAria}
                       >
                         <FileCode className="h-4 w-4" aria-hidden="true" />
                         {t.home.learnHow}
@@ -209,7 +207,7 @@ export default function Index() {
                   role="list"
                   aria-label={t.home.featureList}
                 >
-                  <article
+                  <div
                     className="flex flex-col items-center gap-2 rounded-lg border border-border/40 bg-card p-4 text-center hover-scale shadow-sm"
                     role="listitem"
                   >
@@ -223,8 +221,8 @@ export default function Index() {
                     <p className="text-sm text-muted-foreground">
                       {t.home.repoDesc}
                     </p>
-                  </article>
-                  <article
+                  </div>
+                  <div
                     className="flex flex-col items-center gap-2 rounded-lg border border-border/40 bg-card p-4 text-center hover-scale shadow-sm"
                     role="listitem"
                   >
@@ -238,8 +236,8 @@ export default function Index() {
                     <p className="text-sm text-muted-foreground">
                       {t.home.folderDesc}
                     </p>
-                  </article>
-                  <article
+                  </div>
+                  <div
                     className="flex flex-col items-center gap-2 rounded-lg border border-border/40 bg-card p-4 text-center hover-scale shadow-sm"
                     role="listitem"
                   >
@@ -253,8 +251,8 @@ export default function Index() {
                     <p className="text-sm text-muted-foreground">
                       {t.home.fileDesc}
                     </p>
-                  </article>
-                  <article
+                  </div>
+                  <div
                     className="flex flex-col items-center gap-2 rounded-lg border border-border/40 bg-card p-4 text-center hover-scale shadow-sm"
                     role="listitem"
                   >
@@ -268,7 +266,7 @@ export default function Index() {
                     <p className="text-sm text-muted-foreground">
                       {t.home.historyDesc}
                     </p>
-                  </article>
+                  </div>
                 </div>
               </div>
             </div>

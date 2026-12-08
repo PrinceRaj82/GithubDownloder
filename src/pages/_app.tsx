@@ -1,18 +1,12 @@
 import { Toaster } from "@/components/ui/toaster";
-import { Toaster as Sonner } from "@/components/ui/sonner";
-import { TooltipProvider } from "@/components/ui/tooltip";
-import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { ThemeProvider } from "@/contexts/ThemeContext";
 import "@/index.css";
-import { useState } from "react";
 import type { AppProps } from "next/app";
 import Head from "next/head";
 import { useRouter } from "next/router";
 import { locales, localizedUrl, ogLocales, useLocale } from "@/i18n";
 
 export default function App({ Component, pageProps }: AppProps) {
-  // Create a new QueryClient instance inside the component
-  const [queryClient] = useState(() => new QueryClient());
   const locale = useLocale();
   // Path without locale prefix, query string or hash (e.g. "/about")
   const router = useRouter();
@@ -55,15 +49,13 @@ export default function App({ Component, pageProps }: AppProps) {
           />
         )}
       </Head>
-      <QueryClientProvider client={queryClient}>
-        <ThemeProvider>
-          <TooltipProvider>
-            <Toaster />
-            <Sonner />
-            <Component {...pageProps} />
-          </TooltipProvider>
-        </ThemeProvider>
-      </QueryClientProvider>
+      {/* Only app-wide providers that are actually used. (React Query and the
+          Sonner toaster were mounted here but never used, and added to the JS
+          every page downloads. Tooltips get their own provider where used.) */}
+      <ThemeProvider>
+        <Toaster />
+        <Component {...pageProps} />
+      </ThemeProvider>
     </>
   );
 }

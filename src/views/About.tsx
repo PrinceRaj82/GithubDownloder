@@ -79,7 +79,7 @@ export default function About() {
               <h2 id="features-grid-heading" className="sr-only">
                 {t.about.keyFeatures}
               </h2>
-              <div className="grid gap-6 md:grid-cols-3" role="list">
+              <div className="grid gap-6 md:grid-cols-3">
                 <Card>
                   <CardHeader className="space-y-1">
                     <div className="h-10 w-10 rounded-full bg-primary/10 flex items-center justify-center mb-2">

@@ -1,0 +1,35 @@
+# GitHub Folder Downloader
+
+> Free web tool to download a single folder, a single file or a full public GitHub repository as a ZIP, without Git, the command line or signing in. Paste a github.com URL and download in seconds. Works on desktop and mobile.
+
+GitHub Folder Downloader runs in the browser and reads repository contents through the public GitHub API. No content is hosted on this website; files are fetched from the GitHub repository URL the user provides. Anonymous GitHub API requests are rate-limited, so heavy use may need a short wait.
+
+## How to use
+
+1. Copy a GitHub URL from the browser address bar: a repository (`https://github.com/owner/repo`), a folder (`https://github.com/owner/repo/tree/branch/path`) or a file (`https://github.com/owner/repo/blob/branch/path/file`).
+2. Paste it into the input on the home page and press "Explore". The tool detects whether it is a repository, folder or file.
+3. Download the whole repository, the current folder as a ZIP ("Download this directory"), or individual files with the download icon next to each file.
+
+Recent downloads are stored locally in the browser (not on a server) and can be removed at any time.
+
+## Pages
+
+- [Home – download a GitHub folder, file or repository](https://githubfolderdownloader.cv/): paste a GitHub URL and download
+- [User guide](https://githubfolderdownloader.cv/guide): step-by-step instructions, tips and rate-limit notes
+- [About](https://githubfolderdownloader.cv/about): what the tool does and who built it
+- [Contact](https://githubfolderdownloader.cv/contact): how to reach the maintainer
+
+## Languages
+
+- [English](https://githubfolderdownloader.cv/)
+- [Español](https://githubfolderdownloader.cv/es)
+- [Français](https://githubfolderdownloader.cv/fr)
+- [हिन्दी](https://githubfolderdownloader.cv/hi)
+- [Deutsch](https://githubfolderdownloader.cv/de)
+
+## Optional
+
+- [Privacy policy](https://githubfolderdownloader.cv/privacy-policy)
+- [Terms of service](https://githubfolderdownloader.cv/terms)
+- [Disclaimer](https://githubfolderdownloader.cv/disclaimer)
+- [Sitemap](https://githubfolderdownloader.cv/sitemap.xml)
