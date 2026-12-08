@@ -19,6 +19,13 @@ Recent downloads are stored locally in the browser (not on a server) and can be 
 - [About](https://githubfolderdownloader.cv/about): what the tool does and who built it
 - [Contact](https://githubfolderdownloader.cv/contact): how to reach the maintainer
 
+## Blog
+
+- [Blog](https://githubfolderdownloader.cv/blog): guides to downloading from GitHub
+- [How to download a GitHub repository](https://githubfolderdownloader.cv/blog/download-github-repository): ZIP, git clone, GitHub Desktop, GitHub CLI, specific branches, releases and private repositories
+- [How to download a single file or folder from GitHub](https://githubfolderdownloader.cv/blog/download-file-or-folder-from-github): download button, raw links, curl/wget, release assets, git sparse-checkout and folder ZIP downloads
+- [GitHub full form and meaning](https://githubfolderdownloader.cv/blog/github-full-form-and-meaning): what the name GitHub means, Git vs GitHub, what GitHub is used for, common terms and history
+
 ## Languages
 
 - [English](https://githubfolderdownloader.cv/)

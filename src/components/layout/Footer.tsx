@@ -55,6 +55,14 @@ export function Footer() {
             {t.nav.guide}
           </Link>
           <Link
+            href="/blog"
+            className={`transition-colors hover:text-accent ${
+              pathname.startsWith('/blog') ? 'text-accent' : 'text-muted-foreground'
+            }`}
+          >
+            {t.blog.nav}
+          </Link>
+          <Link
             href="/contact"
             className={`transition-colors hover:text-accent ${
               pathname === '/contact' ? 'text-accent' : 'text-muted-foreground'

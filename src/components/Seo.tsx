@@ -13,13 +13,28 @@ interface SeoProps {
   noindex?: boolean;
   /** Extra JSON-LD objects for this page. */
   jsonLd?: object[];
+  /** Open Graph type; "article" adds the article:* times below. */
+  ogType?: "website" | "article";
+  /** YYYY-MM-DD, used when ogType is "article". */
+  publishedTime?: string;
+  modifiedTime?: string;
 }
 
 /**
  * Per-page SEO tags: title, description, canonical, Open Graph and Twitter.
  * `key` props let next/head replace the defaults set in _app.tsx.
  */
-export function Seo({ title, description, path, canonicalLocale, noindex, jsonLd }: SeoProps) {
+export function Seo({
+  title,
+  description,
+  path,
+  canonicalLocale,
+  noindex,
+  jsonLd,
+  ogType = "website",
+  publishedTime,
+  modifiedTime,
+}: SeoProps) {
   const locale = useLocale();
   const url = localizedUrl(path, canonicalLocale ?? locale);
   const image = `${siteConfig.url}${siteConfig.ogImage}`;
@@ -34,7 +49,13 @@ export function Seo({ title, description, path, canonicalLocale, noindex, jsonLd
         <link key="canonical" rel="canonical" href={url} />
       )}
 
-      <meta key="og:type" property="og:type" content="website" />
+      <meta key="og:type" property="og:type" content={ogType} />
+      {ogType === "article" && publishedTime && (
+        <meta key="article:published_time" property="article:published_time" content={publishedTime} />
+      )}
+      {ogType === "article" && modifiedTime && (
+        <meta key="article:modified_time" property="article:modified_time" content={modifiedTime} />
+      )}
       <meta key="og:site_name" property="og:site_name" content={siteConfig.name} />
       <meta key="og:title" property="og:title" content={title} />
       <meta key="og:description" property="og:description" content={description} />

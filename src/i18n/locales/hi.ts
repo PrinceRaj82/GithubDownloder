@@ -3,6 +3,29 @@ import type { Messages } from "./en";
 const hi: Messages = {
   languageName: "हिन्दी",
 
+  blog: {
+    nav: "ब्लॉग",
+    indexMetaTitle: "GitHub डाउनलोड गाइड | GitHub Folder Downloader",
+    indexMetaDescription:
+      "GitHub रिपॉजिटरी, एक फ़ाइल या फ़ोल्डर डाउनलोड करने की स्टेप-बाय-स्टेप गाइड, Git के साथ या बिना। शुरुआती और डेवलपर दोनों के लिए आसान निर्देश।",
+    indexTitle: "ब्लॉग",
+    indexSubtitle: "GitHub से रिपॉजिटरी, फ़ाइलें और फ़ोल्डर डाउनलोड करने की स्टेप-बाय-स्टेप गाइड।",
+    breadcrumb: "ब्रेडक्रम्ब",
+    toc: "इस पेज पर",
+    published: (date) => `प्रकाशित: ${date}`,
+    updated: (date) => `अपडेट: ${date}`,
+    minRead: (n) => `${n} मिनट में पढ़ें`,
+    by: "लेखक:",
+    faqTitle: "अक्सर पूछे जाने वाले सवाल",
+    related: "संबंधित गाइड",
+    readMore: "गाइड पढ़ें",
+    allArticles: "सभी लेख",
+    moreGuides: "और गाइड",
+    linkRepo: "GitHub रिपॉजिटरी कैसे डाउनलोड करें",
+    linkFileFolder: "GitHub से एक फ़ाइल या फ़ोल्डर कैसे डाउनलोड करें",
+    linkMeaning: "GitHub का फुल फॉर्म और मतलब",
+  },
+
   nav: {
     home: "होम",
     about: "परिचय",

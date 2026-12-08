@@ -6,6 +6,7 @@ import { Separator } from "@/components/ui/separator";
 import { ArrowRight, Github, FileIcon, FolderIcon, Download } from "lucide-react";
 import { useTranslation } from "@/i18n";
 import { Seo } from "@/components/Seo";
+import Link from "next/link";
 
 export default function Guide() {
   const t = useTranslation();
@@ -239,6 +240,28 @@ export default function Guide() {
                   </div>
                 </div>
               </div>
+            </CardContent>
+          </Card>
+
+          <Card>
+            <CardHeader>
+              <CardTitle className="text-2xl">{t.blog.moreGuides}</CardTitle>
+            </CardHeader>
+            <CardContent>
+              <ul className="space-y-3">
+                {[
+                  { href: "/blog/download-file-or-folder-from-github", label: t.blog.linkFileFolder },
+                  { href: "/blog/download-github-repository", label: t.blog.linkRepo },
+                  { href: "/blog/github-full-form-and-meaning", label: t.blog.linkMeaning },
+                ].map((item) => (
+                  <li key={item.href} className="flex items-start gap-2">
+                    <ArrowRight className="h-5 w-5 text-primary mt-0.5 flex-shrink-0" aria-hidden="true" />
+                    <Link href={item.href} className="text-primary underline-offset-4 hover:underline hover:text-accent">
+                      {item.label}
+                    </Link>
+                  </li>
+                ))}
+              </ul>
             </CardContent>
           </Card>
         </div>

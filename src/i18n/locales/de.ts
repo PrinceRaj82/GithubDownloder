@@ -3,6 +3,29 @@ import type { Messages } from "./en";
 const de: Messages = {
   languageName: "Deutsch",
 
+  blog: {
+    nav: "Blog",
+    indexMetaTitle: "Anleitungen zum GitHub-Download | GitHub Folder Downloader",
+    indexMetaDescription:
+      "Schritt-für-Schritt-Anleitungen zum Herunterladen von GitHub-Repositories, einzelnen Dateien und Ordnern, mit oder ohne Git. Klar erklärt für Einsteiger.",
+    indexTitle: "Blog",
+    indexSubtitle: "Schritt-für-Schritt-Anleitungen zum Herunterladen von Repositories, Dateien und Ordnern von GitHub.",
+    breadcrumb: "Brotkrumennavigation",
+    toc: "Auf dieser Seite",
+    published: (date) => `Veröffentlicht am ${date}`,
+    updated: (date) => `Aktualisiert am ${date}`,
+    minRead: (n) => `${n} Min. Lesezeit`,
+    by: "Von",
+    faqTitle: "Häufige Fragen",
+    related: "Verwandte Anleitungen",
+    readMore: "Anleitung lesen",
+    allArticles: "Alle Artikel",
+    moreGuides: "Weitere Anleitungen",
+    linkRepo: "GitHub-Repository herunterladen",
+    linkFileFolder: "Einzelne Datei oder Ordner von GitHub herunterladen",
+    linkMeaning: "Was bedeutet GitHub? Bedeutung und Definition",
+  },
+
   nav: {
     home: "Startseite",
     about: "Über uns",

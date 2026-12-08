@@ -1,6 +1,6 @@
 // Writes public/sitemap.xml and public/robots.txt for the production domain.
 // Runs automatically before `next dev` and `next build` (see package.json).
-import { writeFileSync } from "node:fs";
+import { readdirSync, writeFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import path from "node:path";
 
@@ -19,6 +19,11 @@ const translated = [
   { path: "/guide", changefreq: "monthly", priority: "0.8" },
   { path: "/about", changefreq: "monthly", priority: "0.6" },
   { path: "/contact", changefreq: "yearly", priority: "0.4" },
+  { path: "/blog", changefreq: "weekly", priority: "0.7" },
+  // One entry per post folder in src/content/blog/
+  ...readdirSync(path.join(root, "src", "content", "blog"), { withFileTypes: true })
+    .filter((d) => d.isDirectory())
+    .map((d) => ({ path: `/blog/${d.name}`, changefreq: "monthly", priority: "0.8" })),
 ];
 // English-only pages (other locales canonicalise to these).
 const englishOnly = [

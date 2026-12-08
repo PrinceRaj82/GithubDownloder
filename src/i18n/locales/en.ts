@@ -3,6 +3,29 @@
 const en = {
   languageName: "English",
 
+  blog: {
+    nav: "Blog",
+    indexMetaTitle: "GitHub Download Guides & Tips | GitHub Folder Downloader",
+    indexMetaDescription:
+      "Step-by-step guides for downloading GitHub repositories, single files and folders, with or without Git. Clear instructions for beginners and developers.",
+    indexTitle: "Blog",
+    indexSubtitle: "Step-by-step guides for downloading repositories, files and folders from GitHub.",
+    breadcrumb: "Breadcrumb",
+    toc: "On this page",
+    published: (date: string) => `Published ${date}`,
+    updated: (date: string) => `Updated ${date}`,
+    minRead: (n: number) => `${n} min read`,
+    by: "By",
+    faqTitle: "Frequently asked questions",
+    related: "Related guides",
+    readMore: "Read guide",
+    allArticles: "All articles",
+    moreGuides: "More guides",
+    linkRepo: "How to download a GitHub repository",
+    linkFileFolder: "How to download a single file or folder from GitHub",
+    linkMeaning: "GitHub full form and meaning",
+  },
+
   nav: {
     home: "Home",
     about: "About",
@@ -149,9 +172,9 @@ const en = {
   },
 
   guide: {
-    metaTitle: "How to Download a Folder from GitHub – Step-by-Step Guide",
+    metaTitle: "How to Use GitHub Folder Downloader: Step-by-Step Guide",
     metaDescription:
-      "Learn how to download a single folder, file or whole repository from GitHub without Git or the command line – a step-by-step guide with tips.",
+      "Step-by-step guide to GitHub Folder Downloader: paste a GitHub link, browse the repository and download a folder, file or whole repo as a ZIP.",
     title: "User Guide",
     subtitle: "Learn how to use GitHub Folder Downloader efficiently",
     gettingStarted: "Getting Started",

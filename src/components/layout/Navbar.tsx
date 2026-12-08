@@ -54,6 +54,14 @@ export function Navbar({ onSearchStateChange }: NavbarProps) {
             {t.nav.guide}
           </Link>
           <Link
+            href="/blog"
+            className={`transition-colors hover:text-accent ${
+              pathname.startsWith('/blog') ? 'text-accent font-medium' : 'text-foreground/80'
+            }`}
+          >
+            {t.blog.nav}
+          </Link>
+          <Link
             href="/contact"
             className={`transition-colors hover:text-accent ${
               pathname === '/contact' ? 'text-accent font-medium' : 'text-foreground/80'
