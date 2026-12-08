@@ -8,6 +8,8 @@ import { useGitHubApi } from '@/hooks/useGitHubApi';
 import { parseGitHubUrl } from '@/utils/gitHubUtils';
 import { useToast } from '@/hooks/use-toast';
 import JSZip from 'jszip';
+import { useTranslation } from '@/i18n';
+
 
 export interface DownloadRecord {
   id: string;
@@ -22,6 +24,7 @@ export function RecentDownloads() {
   const [isEmpty, setIsEmpty] = useState(true);
   const [downloadingItems, setDownloadingItems] = useState<{[key: string]: boolean}>({});
   const { toast } = useToast();
+  const t = useTranslation();
   const { fetchRepo, fetchContents, fetchFile } = useGitHubApi();
 
   useEffect(() => {
@@ -43,18 +46,18 @@ export function RecentDownloads() {
       const { owner, repo, path, type } = parseGitHubUrl(item.url);
       
       if (!owner || !repo) {
-        throw new Error('Invalid GitHub URL');
+        throw new Error(t.errors.invalidUrl);
       }
       
       if (item.type === 'file') {
         const fileData = await fetchFile(item.url);
         if (!fileData || !fileData.download_url) {
-          throw new Error('Failed to fetch file data');
+          throw new Error(t.errors.fetchFileData);
         }
         
         const response = await fetch(fileData.download_url);
         if (!response.ok) {
-          throw new Error('Failed to download file');
+          throw new Error(t.errors.downloadFile);
         }
         
         const blob = await response.blob();
@@ -68,8 +71,8 @@ export function RecentDownloads() {
         window.URL.revokeObjectURL(url);
         
         toast({
-          title: 'File Downloaded',
-          description: `Successfully downloaded ${item.name}`
+          title: t.toast.fileDownloaded,
+          description: t.toast.successfullyDownloaded(item.name)
         });
       } 
       else if (item.type === 'directory') {
@@ -84,7 +87,7 @@ export function RecentDownloads() {
           );
           
           if (!contentResponse.ok) {
-            throw new Error('Failed to fetch folder contents');
+            throw new Error(t.errors.fetchFolder);
           }
           
           const contentItems = await contentResponse.json();
@@ -128,14 +131,14 @@ export function RecentDownloads() {
         window.URL.revokeObjectURL(url);
         
         toast({
-          title: 'Directory Downloaded',
-          description: `Successfully downloaded ${item.name}`
+          title: t.toast.directoryDownloaded,
+          description: t.toast.successfullyDownloaded(item.name)
         });
       } 
       else if (item.type === 'repository') {
         const repoData = await fetchRepo(item.url);
         if (!repoData) {
-          throw new Error('Failed to fetch repository data');
+          throw new Error(t.errors.fetchRepoData);
         }
         
         const repoUrl = `https://github.com/${owner}/${repo}/archive/refs/heads/${repoData.default_branch}.zip`;
@@ -148,14 +151,14 @@ export function RecentDownloads() {
         document.body.removeChild(a);
         
         toast({
-          title: 'Repository Download Started',
-          description: `Downloading ${repo}`
+          title: t.toast.repoDownloadStarted,
+          description: t.toast.downloading(repo)
         });
       }
     } catch (error) {
       toast({
-        title: 'Download Error',
-        description: error instanceof Error ? error.message : 'Failed to download item',
+        title: t.toast.downloadError,
+        description: error instanceof Error ? error.message : t.errors.downloadItem,
         variant: 'destructive'
       });
     } finally {
@@ -171,14 +174,14 @@ export function RecentDownloads() {
     return (
       <Card className="w-full">
         <CardHeader>
-          <CardTitle>Recent Downloads</CardTitle>
+          <CardTitle>{t.recent.title}</CardTitle>
         </CardHeader>
         <CardContent>
           <div className="flex flex-col items-center justify-center py-6 text-center">
             <Github className="h-12 w-12 text-muted-foreground mb-4" />
-            <p className="text-muted-foreground">No recent downloads</p>
+            <p className="text-muted-foreground">{t.recent.empty}</p>
             <p className="text-sm text-muted-foreground mt-1">
-              Your download history will appear here
+              {t.recent.emptyHint}
             </p>
           </div>
         </CardContent>
@@ -189,7 +192,7 @@ export function RecentDownloads() {
   return (
     <Card className="w-full">
       <CardHeader className="flex flex-row items-center justify-between pb-2">
-        <CardTitle>Recent Downloads</CardTitle>
+        <CardTitle>{t.recent.title}</CardTitle>
         <Button
           variant="ghost"
           size="sm"
@@ -197,7 +200,7 @@ export function RecentDownloads() {
           className="h-8 text-muted-foreground hover:text-destructive"
         >
           <Trash2 className="h-4 w-4 mr-1" />
-          Clear All
+          {t.recent.clearAll}
         </Button>
       </CardHeader>
       <CardContent>

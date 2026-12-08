@@ -1,26 +1,24 @@
-import { useLocation } from "react-router-dom";
+import { useRouter } from "next/router";
 import { useEffect } from "react";
 import { Button } from "@/components/ui/button";
 import { FileX } from "lucide-react";
-import { Helmet } from "react-helmet-async";
+import Link from "next/link";
+import { useTranslation } from "@/i18n";
+import { Seo } from "@/components/Seo";
 
 const NotFound = () => {
-  const location = useLocation();
+  const { asPath: pathname } = useRouter();
+  const t = useTranslation();
 
   useEffect(() => {
     console.error(
       "404 Error: User attempted to access non-existent route:",
-      location.pathname
+      pathname
     );
-  }, [location.pathname]);
+  }, [pathname]);
   return (
     <>
-        <Helmet>
-        <title>404 - Page Not Found | RepoGrabber</title>
-        <meta name="robots" content="noindex, follow" />
-        <meta name="description" content="The page you’re looking for doesn’t exist." />
-        <link rel="canonical" href="https://repograbber.utilexa.site/404" />
-      </Helmet>
+      <Seo title={t.notFound.metaTitle} description={t.notFound.metaDescription} path="/404" noindex />
       <div className="container mx-auto px-4 py-16 flex flex-col items-center justify-center min-h-[70vh]">
         <div className="text-center max-w-md mx-auto animate-fade-in">
           <div className="mb-6 flex justify-center">
@@ -33,16 +31,15 @@ const NotFound = () => {
             404
           </h1>
 
-          <p className="text-xl text-muted-foreground mb-2">Page not found</p>
+          <p className="text-xl text-muted-foreground mb-2">{t.notFound.title}</p>
 
           <p className="text-muted-foreground mb-8 max-w-xs mx-auto">
-            Sorry, we couldn't find the page you're looking for. It might have
-            been moved or deleted.
+            {t.notFound.desc}
           </p>
 
           <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
             <Button asChild className="w-full sm:w-auto hover-lift" size="lg">
-              <a href="/">Return to Home</a>
+              <Link href="/">{t.notFound.home}</Link>
             </Button>
 
             <Button
@@ -51,7 +48,7 @@ const NotFound = () => {
               className="w-full sm:w-auto hover-lift"
               size="lg"
             >
-              <a href="/guide">View Guide</a>
+              <Link href="/guide">{t.notFound.guide}</Link>
             </Button>
           </div>
         </div>

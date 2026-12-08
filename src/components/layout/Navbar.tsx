@@ -1,6 +1,9 @@
 
-import { Link, useLocation } from "react-router-dom";
+import Link from "next/link";
+import { useRouter } from "next/router";
 import { ThemeToggle } from "./ThemeToggle";
+import { LanguageSwitcher } from "./LanguageSwitcher";
+import { useTranslation } from "@/i18n";
 import { Github, ExternalLink } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
@@ -11,46 +14,56 @@ interface NavbarProps {
 }
 
 export function Navbar({ onSearchStateChange }: NavbarProps) {
-  const location = useLocation();
+  const { pathname } = useRouter();
+  const t = useTranslation();
   
   return (
     <header className="border-b border-border/30 sticky top-0 z-40 w-full bg-background/80 backdrop-blur-md">
       <div className="container flex h-16 items-center justify-between py-4">
         <div className="flex items-center gap-2">
-          <Link to="/" className="flex items-center space-x-2">
+          <Link href="/" className="flex items-center space-x-2">
             <Github className="h-6 w-6 text-accent" />
             <span className="hidden sm:inline-block font-bold text-xl gradient-text">
-              RepoGrabber
+              GitHub Folder Downloader
             </span>
           </Link>
         </div>
         <nav className="hidden md:flex items-center gap-6 text-sm">
           <Link
-            to="/"
+            href="/"
             className={`transition-colors hover:text-accent ${
-              location.pathname === '/' ? 'text-accent font-medium' : 'text-foreground/80'
+              pathname === '/' ? 'text-accent font-medium' : 'text-foreground/80'
             }`}
           >
-            Home
+            {t.nav.home}
           </Link>
           <Link
-            to="/about"
+            href="/about"
             className={`transition-colors hover:text-accent ${
-              location.pathname === '/about' ? 'text-accent font-medium' : 'text-foreground/80'
+              pathname === '/about' ? 'text-accent font-medium' : 'text-foreground/80'
             }`}
           >
-            About
+            {t.nav.about}
           </Link>
           <Link
-            to="/guide"
+            href="/guide"
             className={`transition-colors hover:text-accent ${
-              location.pathname === '/guide' ? 'text-accent font-medium' : 'text-foreground/80'
+              pathname === '/guide' ? 'text-accent font-medium' : 'text-foreground/80'
             }`}
           >
-            Guide
+            {t.nav.guide}
+          </Link>
+          <Link
+            href="/contact"
+            className={`transition-colors hover:text-accent ${
+              pathname === '/contact' ? 'text-accent font-medium' : 'text-foreground/80'
+            }`}
+          >
+            {t.nav.contact}
           </Link>
         </nav>
         <div className="flex items-center gap-3">
+          <LanguageSwitcher />
           <ThemeToggle />
           <TooltipProvider>
             <Tooltip>
@@ -66,13 +79,13 @@ export function Navbar({ onSearchStateChange }: NavbarProps) {
                     <AvatarImage src="https://avatars.githubusercontent.com/u/181560321?v=4" alt="Rajkumar Prince" />
                   </Avatar>
                   <span className="hidden md:inline-flex items-center gap-1">
-                    <span>Created by Rajkumar Prince</span>
+                    <span>{t.nav.createdBy}</span>
                     <ExternalLink className="h-3 w-3" />
                   </span>
                 </a>
               </TooltipTrigger>
               <TooltipContent>
-                <p>Visit Creator's Website</p>
+                <p>{t.nav.visitCreator}</p>
               </TooltipContent>
             </Tooltip>
           </TooltipProvider>
@@ -89,7 +102,7 @@ export function Navbar({ onSearchStateChange }: NavbarProps) {
               className="gap-1"
             >
               <Github className="h-4 w-4" />
-              <span>GitHub</span>
+              <span>{t.nav.github}</span>
             </a>
           </Button>
           <Button

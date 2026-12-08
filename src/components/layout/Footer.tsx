@@ -1,20 +1,23 @@
 
-import { Link, useLocation } from "react-router-dom";
+import Link from "next/link";
+import { useRouter } from "next/router";
 import { Github, ExternalLink } from "lucide-react";
+import { useTranslation } from "@/i18n";
 
 export function Footer() {
   const year = new Date().getFullYear();
-  const location = useLocation();
+  const { pathname } = useRouter();
+  const t = useTranslation();
   
   return (
     <footer className="border-t border-border/30 py-6 bg-card/30 backdrop-blur-sm">
       <div className="container flex flex-col md:flex-row items-center justify-between gap-4 md:h-16">
         <div className="flex flex-col md:flex-row items-center gap-2 md:gap-4">
           <p className="text-sm text-muted-foreground">
-            © {year} RepoGrabber. All rights reserved.
+            {t.footer.rights(year)}
           </p>
           <div className="flex items-center gap-1 text-sm text-muted-foreground">
-            <span>Created by</span>
+            <span>{t.footer.createdBy}</span>
             <a 
               href="https://rajkumarprince.me" 
               target="_blank" 
@@ -28,28 +31,36 @@ export function Footer() {
         </div>
         <nav className="flex flex-wrap items-center justify-center gap-4 text-sm">
           <Link
-            to="/"
+            href="/"
             className={`transition-colors hover:text-accent ${
-              location.pathname === '/' ? 'text-accent' : 'text-muted-foreground'
+              pathname === '/' ? 'text-accent' : 'text-muted-foreground'
             }`}
           >
-            Home
+            {t.nav.home}
           </Link>
           <Link
-            to="/about"
+            href="/about"
             className={`transition-colors hover:text-accent ${
-              location.pathname === '/about' ? 'text-accent' : 'text-muted-foreground'
+              pathname === '/about' ? 'text-accent' : 'text-muted-foreground'
             }`}
           >
-            About
+            {t.nav.about}
           </Link>
           <Link
-            to="/guide"
+            href="/guide"
             className={`transition-colors hover:text-accent ${
-              location.pathname === '/guide' ? 'text-accent' : 'text-muted-foreground'
+              pathname === '/guide' ? 'text-accent' : 'text-muted-foreground'
             }`}
           >
-            Guide
+            {t.nav.guide}
+          </Link>
+          <Link
+            href="/contact"
+            className={`transition-colors hover:text-accent ${
+              pathname === '/contact' ? 'text-accent' : 'text-muted-foreground'
+            }`}
+          >
+            {t.nav.contact}
           </Link>
           <a
             href="https://github.com"
@@ -58,10 +69,30 @@ export function Footer() {
             className="flex items-center gap-1 text-muted-foreground hover:text-accent transition-colors"
           >
             <Github className="h-4 w-4" />
-            <span>GitHub</span>
+            <span>{t.nav.github}</span>
           </a>
         </nav>
       </div>
+      <nav
+        aria-label={t.footer.legalNav}
+        className="container mt-4 md:mt-2 flex flex-wrap items-center justify-center md:justify-end gap-x-4 gap-y-2 text-xs"
+      >
+        {[
+          { href: "/privacy-policy", label: t.footer.privacy },
+          { href: "/terms", label: t.footer.terms },
+          { href: "/disclaimer", label: t.footer.disclaimer },
+        ].map((item) => (
+          <Link
+            key={item.href}
+            href={item.href}
+            className={`transition-colors hover:text-accent ${
+              pathname === item.href ? 'text-accent' : 'text-muted-foreground'
+            }`}
+          >
+            {item.label}
+          </Link>
+        ))}
+      </nav>
     </footer>
   );
 }

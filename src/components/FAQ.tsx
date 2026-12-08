@@ -7,43 +7,46 @@ import {
   AccordionTrigger,
 } from '@/components/ui/accordion';
 import { Download, FileIcon, FolderIcon, Github, Code } from 'lucide-react';
+import { useTranslation } from '@/i18n';
+
 
 export function FAQ() {
+  const t = useTranslation();
   const faqItems = [
     {
       id: 'faq-1',
-      question: 'Can I download a complete GitHub repository?',
-      answer: 'Yes, you can download any public GitHub repository as a ZIP file. Simply enter the repository URL in the search box and click the download button.',
+      question: t.faq[0].question,
+      answer: t.faq[0].answer,
       icon: <Github className="h-5 w-5 text-accent" />
     },
     {
       id: 'faq-2',
-      question: 'Is it possible to download a specific folder from a repository?',
-      answer: 'Absolutely! RepoGrabber allows you to navigate through repositories and download specific folders. After searching for a repository, you can browse its contents and download any folder you need.',
+      question: t.faq[1].question,
+      answer: t.faq[1].answer,
       icon: <FolderIcon className="h-5 w-5 text-accent" />
     },
     {
       id: 'faq-3',
-      question: 'Can I download individual files?',
-      answer: 'Yes, you can download individual files from any public GitHub repository. Navigate to the file you want and use the download button to save it to your device.',
+      question: t.faq[2].question,
+      answer: t.faq[2].answer,
       icon: <FileIcon className="h-5 w-5 text-accent" />
     },
     {
       id: 'faq-4',
-      question: 'Do I need a GitHub account to use RepoGrabber?',
-      answer: 'No, RepoGrabber works without requiring you to have a GitHub account or to be logged in. You can freely download public repositories, folders, and files anonymously.',
+      question: t.faq[3].question,
+      answer: t.faq[3].answer,
       icon: <Download className="h-5 w-5 text-accent" />
     },
     {
       id: 'faq-5',
-      question: 'Are there any rate limits when using RepoGrabber?',
-      answer: 'RepoGrabber uses the GitHub API which has rate limits for anonymous users. If you encounter any limitations, try again later or consider signing in with your GitHub account for higher limits.',
+      question: t.faq[4].question,
+      answer: t.faq[4].answer,
       icon: <Code className="h-5 w-5 text-accent" />
     },
     {
       id: 'faq-6',
-      question: 'Does RepoGrabber work with private repositories?',
-      answer: 'RepoGrabber can only access public repositories. Private repositories require authentication and specific permissions that are not currently supported by this tool.',
+      question: t.faq[5].question,
+      answer: t.faq[5].answer,
       icon: <Github className="h-5 w-5 text-accent" />
     }
   ];

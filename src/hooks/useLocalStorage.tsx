@@ -19,8 +19,9 @@ export function useLocalStorage<T>(key: string, initialValue: T) {
   };
 
   // State to store our value
-  // Pass initial state function to useState so logic is only executed once
-  const [storedValue, setStoredValue] = useState<T>(readValue);
+  // Start with initialValue on both server and client to avoid a hydration
+  // mismatch; the stored value is loaded in the effect below after mount.
+  const [storedValue, setStoredValue] = useState<T>(initialValue);
 
   // Return a wrapped version of useState's setter function that persists the new value to localStorage.
   const setValue = (value: T | ((val: T) => T)) => {

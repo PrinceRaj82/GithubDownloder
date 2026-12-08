@@ -6,6 +6,8 @@ import { ScrollArea } from '@/components/ui/scroll-area';
 import { Folder, File, Download, ArrowLeft, Eye, Loader2 } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import { useIsMobile } from '@/hooks/use-mobile';
+import { useTranslation } from '@/i18n';
+
 
 interface FileListProps {
   contents: GitHubContent[];
@@ -37,6 +39,7 @@ export function FileList({
   isDownloading
 }: FileListProps) {
   const isMobile = useIsMobile();
+  const t = useTranslation();
 
   if (isLoading) {
     return (
@@ -58,14 +61,14 @@ export function FileList({
               className="h-8 px-2 hover:bg-accent/10 hover:text-accent"
             >
               <ArrowLeft className="h-4 w-4 mr-1" />
-              Up to parent directory
+              {t.explorer.upToParent}
             </Button>
           </div>
         )}
         
         {contents.length === 0 ? (
           <div className="p-8 text-center text-muted-foreground">
-            This directory is empty
+            {t.explorer.emptyDir}
           </div>
         ) : (
           <div className="divide-y divide-border/20">
@@ -157,7 +160,7 @@ export function FileList({
             ) : (
               <Download className="mr-2 h-4 w-4" />
             )}
-            Download this directory
+            {t.explorer.downloadDirectory}
           </Button>
         ) : (
           <Button 
@@ -171,7 +174,7 @@ export function FileList({
             ) : (
               <Download className="mr-2 h-4 w-4" />
             )}
-            Download entire repository
+            {t.explorer.downloadRepository}
           </Button>
         )}
       </CardFooter>

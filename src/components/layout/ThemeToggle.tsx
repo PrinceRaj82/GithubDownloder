@@ -4,10 +4,12 @@ import { Button } from "@/components/ui/button";
 import { Moon, Sun, MonitorSmartphone } from "lucide-react";
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from "@/components/ui/dropdown-menu";
 import { useIsMobile } from "@/hooks/use-mobile";
+import { useTranslation } from "@/i18n";
 
 export function ThemeToggle() {
   const { theme, setTheme } = useTheme();
   const isMobile = useIsMobile();
+  const t = useTranslation();
 
   return (
     <DropdownMenu>
@@ -16,7 +18,7 @@ export function ThemeToggle() {
           variant="ghost" 
           size="icon" 
           className={`rounded-full h-9 w-9 ${theme === 'light' ? 'bg-background/90' : 'bg-card/50'} backdrop-blur-sm`}
-          aria-label="Toggle theme"
+          aria-label={t.nav.toggleTheme}
         >
           {theme === "light" && <Sun className="h-4 w-4 text-accent" />}
           {theme === "dark" && <Moon className="h-4 w-4 text-accent" />}
@@ -29,21 +31,21 @@ export function ThemeToggle() {
           className={theme === "light" ? "bg-accent/10 text-accent" : ""}
         >
           <Sun className="h-4 w-4 mr-2" />
-          <span>Light</span>
+          <span>{t.nav.light}</span>
         </DropdownMenuItem>
         <DropdownMenuItem 
           onClick={() => setTheme("dark")}
           className={theme === "dark" ? "bg-accent/10 text-accent" : ""}
         >
           <Moon className="h-4 w-4 mr-2" />
-          <span>Dark</span>
+          <span>{t.nav.dark}</span>
         </DropdownMenuItem>
         <DropdownMenuItem 
           onClick={() => setTheme("system")}
           className={theme === "system" ? "bg-accent/10 text-accent" : ""}
         >
           <MonitorSmartphone className="h-4 w-4 mr-2" />
-          <span>System</span>
+          <span>{t.nav.system}</span>
         </DropdownMenuItem>
       </DropdownMenuContent>
     </DropdownMenu>

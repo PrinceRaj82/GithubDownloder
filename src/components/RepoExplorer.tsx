@@ -14,6 +14,7 @@ import { useDebounce } from '@/hooks/use-debounce';
 import JSZip from 'jszip';
 import { v4 as uuidv4 } from 'uuid';
 import { getFileExtension, isBinaryFile } from '@/utils/gitHubUtils';
+import { useTranslation } from '@/i18n';
 
 interface RepoExplorerProps {
   onSearch?: (hasResults: boolean) => void;
@@ -21,6 +22,7 @@ interface RepoExplorerProps {
 
 export function RepoExplorer({ onSearch }: RepoExplorerProps) {
   const { toast } = useToast();
+  const t = useTranslation();
   const [url, setUrl] = useState('');
   const [path, setPath] = useState('');
   const [breadcrumbs, setBreadcrumbs] = useState<{name: string, path: string}[]>([]);
@@ -96,8 +98,8 @@ export function RepoExplorer({ onSearch }: RepoExplorerProps) {
     } catch (error) {
       if (url === debouncedUrl) {
         toast({
-          title: 'Error',
-          description: error instanceof Error ? error.message : 'An unknown error occurred',
+          title: t.toast.error,
+          description: error instanceof Error ? error.message : t.errors.unknown,
           variant: 'destructive'
         });
       }
@@ -108,8 +110,8 @@ export function RepoExplorer({ onSearch }: RepoExplorerProps) {
     try {
       if (!fileContent.download_url) {
         toast({
-          title: 'Download Error',
-          description: 'No download URL available for this file',
+          title: t.toast.downloadError,
+          description: t.errors.noDownloadUrl,
           variant: 'destructive'
         });
         return;
@@ -118,7 +120,7 @@ export function RepoExplorer({ onSearch }: RepoExplorerProps) {
       setIsDownloading(true);
       const response = await fetch(fileContent.download_url);
       if (!response.ok) {
-        throw new Error('Failed to download file');
+        throw new Error(t.errors.downloadFile);
       }
       
       const blob = await response.blob();
@@ -141,8 +143,8 @@ export function RepoExplorer({ onSearch }: RepoExplorerProps) {
       setDownloads([newDownload, ...downloads.slice(0, 9)]);
       
       toast({
-        title: 'File Downloaded',
-        description: `Successfully downloaded ${fileContent.name}`
+        title: t.toast.fileDownloaded,
+        description: t.toast.successfullyDownloaded(fileContent.name)
       });
 
       if (parsedUrl.owner && parsedUrl.repo) {
@@ -165,8 +167,8 @@ export function RepoExplorer({ onSearch }: RepoExplorerProps) {
       }
     } catch (error) {
       toast({
-        title: 'Download Error',
-        description: error instanceof Error ? error.message : 'Failed to download file',
+        title: t.toast.downloadError,
+        description: error instanceof Error ? error.message : t.errors.downloadFile,
         variant: 'destructive'
       });
     } finally {
@@ -211,8 +213,8 @@ export function RepoExplorer({ onSearch }: RepoExplorerProps) {
       await fetchContents(`https://github.com/${repo.data.owner.login}/${repo.data.name}`, folderPath);
     } catch (error) {
       toast({
-        title: 'Navigation Error',
-        description: error instanceof Error ? error.message : 'Failed to navigate to folder',
+        title: t.toast.navigationError,
+        description: error instanceof Error ? error.message : t.errors.navigateFolder,
         variant: 'destructive'
       });
     }
@@ -237,8 +239,8 @@ export function RepoExplorer({ onSearch }: RepoExplorerProps) {
       await fetchContents(`https://github.com/${repo.data.owner.login}/${repo.data.name}`, parentPath);
     } catch (error) {
       toast({
-        title: 'Navigation Error',
-        description: error instanceof Error ? error.message : 'Failed to navigate to parent folder',
+        title: t.toast.navigationError,
+        description: error instanceof Error ? error.message : t.errors.navigateParent,
         variant: 'destructive'
       });
     }
@@ -252,8 +254,8 @@ export function RepoExplorer({ onSearch }: RepoExplorerProps) {
     try {
       if (!fileContent.download_url) {
         toast({
-          title: 'Download Error',
-          description: 'No download URL available for this file',
+          title: t.toast.downloadError,
+          description: t.errors.noDownloadUrl,
           variant: 'destructive'
         });
         return;
@@ -261,7 +263,7 @@ export function RepoExplorer({ onSearch }: RepoExplorerProps) {
       
       const response = await fetch(fileContent.download_url);
       if (!response.ok) {
-        throw new Error('Failed to download file');
+        throw new Error(t.errors.downloadFile);
       }
       
       const blob = await response.blob();
@@ -284,13 +286,13 @@ export function RepoExplorer({ onSearch }: RepoExplorerProps) {
       setDownloads([newDownload, ...downloads.slice(0, 9)]);
       
       toast({
-        title: 'File Downloaded',
-        description: `Successfully downloaded ${fileContent.name}`
+        title: t.toast.fileDownloaded,
+        description: t.toast.successfullyDownloaded(fileContent.name)
       });
     } catch (error) {
       toast({
-        title: 'Download Error',
-        description: error instanceof Error ? error.message : 'Failed to download file',
+        title: t.toast.downloadError,
+        description: error instanceof Error ? error.message : t.errors.downloadFile,
         variant: 'destructive'
       });
     }
@@ -313,7 +315,7 @@ export function RepoExplorer({ onSearch }: RepoExplorerProps) {
         );
         
         if (!contentResponse.ok) {
-          throw new Error('Failed to fetch folder contents');
+          throw new Error(t.errors.fetchFolder);
         }
         
         const contentItems = await contentResponse.json() as GitHubContent[];
@@ -369,13 +371,13 @@ export function RepoExplorer({ onSearch }: RepoExplorerProps) {
       setDownloads([newDownload, ...downloads.slice(0, 9)]);
       
       toast({
-        title: 'Download Complete',
-        description: `Successfully downloaded ${folderName}`
+        title: t.toast.downloadComplete,
+        description: t.toast.successfullyDownloaded(folderName)
       });
     } catch (error) {
       toast({
-        title: 'Download Error',
-        description: error instanceof Error ? error.message : 'Failed to download folder',
+        title: t.toast.downloadError,
+        description: error instanceof Error ? error.message : t.errors.downloadFolder,
         variant: 'destructive'
       });
     } finally {
@@ -459,13 +461,13 @@ export function RepoExplorer({ onSearch }: RepoExplorerProps) {
       setDownloads([newDownload, ...downloads.slice(0, 9)]);
       
       toast({
-        title: 'Download Complete',
-        description: `Successfully downloaded ${path || repo.data.name}`
+        title: t.toast.downloadComplete,
+        description: t.toast.successfullyDownloaded(path || repo.data.name)
       });
     } catch (error) {
       toast({
-        title: 'Download Error',
-        description: error instanceof Error ? error.message : 'Failed to download directory',
+        title: t.toast.downloadError,
+        description: error instanceof Error ? error.message : t.errors.downloadDirectory,
         variant: 'destructive'
       });
     } finally {
@@ -498,13 +500,13 @@ export function RepoExplorer({ onSearch }: RepoExplorerProps) {
       setDownloads([newDownload, ...downloads.slice(0, 9)]);
       
       toast({
-        title: 'Repository Download Started',
-        description: `Downloading ${repo.data.name}`
+        title: t.toast.repoDownloadStarted,
+        description: t.toast.downloading(repo.data.name)
       });
     } catch (error) {
       toast({
-        title: 'Download Error',
-        description: error instanceof Error ? error.message : 'Failed to download repository',
+        title: t.toast.downloadError,
+        description: error instanceof Error ? error.message : t.errors.downloadRepository,
         variant: 'destructive'
       });
     } finally {

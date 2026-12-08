@@ -1,7 +1,7 @@
-# 🚀 RepoGrabber
+# 🚀 GitHub Folder Downloader
 
 <p align="center">
-  <img src="public/logo.jpeg" alt="RepoGrabber logo" width="120" />
+  <img src="public/logo.jpeg" alt="GitHub Folder Downloader logo" width="120" />
 </p>
 
 <p align="center">
@@ -11,23 +11,23 @@
 <p align="center">
   <img src="https://img.shields.io/badge/React-18-61DAFB?logo=react&logoColor=white" alt="React 18" />
   <img src="https://img.shields.io/badge/TypeScript-5-3178C6?logo=typescript&logoColor=white" alt="TypeScript" />
-  <img src="https://img.shields.io/badge/Vite-5-646CFF?logo=vite&logoColor=white" alt="Vite" />
+  <img src="https://img.shields.io/badge/Next.js-15-000000?logo=nextdotjs&logoColor=white" alt="Next.js 15" />
   <img src="https://img.shields.io/badge/Tailwind_CSS-3-06B6D4?logo=tailwindcss&logoColor=white" alt="Tailwind CSS" />
 </p>
 
 ## 💡 Overview
 
-**RepoGrabber** is a frontend web application for retrieving content from **public GitHub repositories**. It accepts a GitHub repository, folder, or file URL and provides a straightforward interface for browsing and downloading the selected content.
+**GitHub Folder Downloader** is a frontend web application for retrieving content from **public GitHub repositories**. It accepts a GitHub repository, folder, or file URL and provides a straightforward interface for browsing and downloading the selected content.
 
 The application removes the need to install Git, use a terminal, or run commands such as `git clone`. It is useful when the goal is simply to obtain public source code, a particular folder, or a single file.
 
-> 🔒 **Scope:** RepoGrabber works with publicly accessible GitHub content through the GitHub REST API. It does not authenticate users or access private repositories.
+> 🔒 **Scope:** GitHub Folder Downloader works with publicly accessible GitHub content through the GitHub REST API. It does not authenticate users or access private repositories.
 
 ## 🎯 Problem solved
 
 GitHub is an essential source of open-source code, learning materials, templates, and project assets. However, the standard way to retrieve a repository often requires Git knowledge and a local development environment.
 
-RepoGrabber solves this accessibility problem by presenting a browser-based workflow. It makes GitHub content easier to retrieve for:
+GitHub Folder Downloader solves this accessibility problem by presenting a browser-based workflow. It makes GitHub content easier to retrieve for:
 
 - 🎓 **Students and learners** who need examples or starter projects.
 - 👤 **Non-technical users** who do not work with Git or command-line tools.
@@ -57,7 +57,7 @@ URL parser identifies repository, folder, or file
     ↓
 GitHub REST API returns public metadata and content
     ↓
-RepoGrabber renders the explorer or retrieves the selected file
+GitHub Folder Downloader renders the explorer or retrieves the selected file
     ↓
 Browser downloads the file/archive, or JSZip creates a folder archive
     ↓
@@ -87,15 +87,15 @@ Repository URLs ending in `.git` are also recognized.
 | --- | --- | --- |
 | Frontend framework | **React 18** | Builds the interactive user interface and application components. |
 | Programming language | **TypeScript** | Provides type safety for UI state, GitHub API responses, and utilities. |
-| Build tool | **Vite** | Powers fast development and optimized production builds. |
+| Framework | **Next.js (Pages Router)** | Powers development, static prerendering, and optimized production builds. |
 | Styling | **Tailwind CSS** | Provides responsive, utility-first styling. |
 | UI components | **shadcn/ui** and **Radix UI** | Supplies accessible interface primitives including inputs, dialogs, cards, buttons, and toasts. |
 | Icons | **Lucide React** | Provides consistent icons throughout the interface. |
-| Routing | **React Router** | Handles navigation between the main, guide, about, and fallback pages. |
+| Routing | **Next.js file-based routing** | Handles navigation between the main, guide, about, and 404 pages. |
 | API integration | **GitHub REST API** | Retrieves public repository details, directory contents, and file metadata. |
 | Archive generation | **JSZip** | Creates downloadable ZIP files for selected folders in the browser. |
 | Local persistence | **localStorage** | Stores recent-download metadata in the current browser. |
-| Page metadata | **React Helmet Async** | Manages titles, descriptions, and canonical metadata. |
+| Page metadata | **next/head** | Manages titles, descriptions, and canonical metadata. |
 
 ## 🗂️ Project architecture
 
@@ -127,4 +127,15 @@ src/
 
 ## 📌 Summary
 
-**RepoGrabber makes public GitHub content more accessible.** It replaces terminal-based cloning with a clear web interface for browsing and downloading repositories, folders, and files—without requiring Git installation or command-line experience.
+**GitHub Folder Downloader makes public GitHub content more accessible.** It replaces terminal-based cloning with a clear web interface for browsing and downloading repositories, folders, and files—without requiring Git installation or command-line experience.
+
+## 💰 Google AdSense setup
+
+The site includes everything AdSense review expects: Privacy Policy (`/privacy-policy`), Terms of Service (`/terms`), Disclaimer (`/disclaimer`), Contact (`/contact`) and About (`/about`), all linked from the footer.
+
+1. Copy `.env.example` to `.env.local` (or set the variables in your host, e.g. Vercel → Settings → Environment Variables):
+   - `NEXT_PUBLIC_ADSENSE_CLIENT` — your publisher ID, e.g. `ca-pub-1234567890123456`
+   - `NEXT_PUBLIC_CONTACT_EMAIL` — the public contact address
+2. Rebuild/redeploy. This enables the AdSense script (Auto ads), the `google-adsense-account` verification meta tag, and generates `/ads.txt` (via `scripts/generate-ads-txt.mjs`, run automatically before `npm run build` / `npm run dev`).
+3. In AdSense → **Privacy & messaging**, enable the Google-certified consent message (required for EEA/UK/Switzerland visitors).
+4. Legal page text is in `src/views/PrivacyPolicy.tsx`, `Terms.tsx` and `Disclaimer.tsx`; owner name, jurisdiction and "last updated" date are in `src/config/site.ts`.

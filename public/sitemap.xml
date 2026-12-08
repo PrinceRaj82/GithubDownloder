@@ -1,29 +1,261 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset 
-  xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
-  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
-  xsi:schemaLocation="http://www.sitemaps.org/schemas/sitemap/0.9 
-                      http://www.sitemaps.org/schemas/sitemap/0.9/sitemap.xsd">
-
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
-    <loc>https://repograbber.utilexa.site/</loc>
-    <lastmod>2025-07-01</lastmod>
+    <loc>https://githubfolderdownloader.cv/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://githubfolderdownloader.cv/" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://githubfolderdownloader.cv/es" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://githubfolderdownloader.cv/fr" />
+    <xhtml:link rel="alternate" hreflang="hi" href="https://githubfolderdownloader.cv/hi" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://githubfolderdownloader.cv/de" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://githubfolderdownloader.cv/" />
+    <lastmod>2026-12-08</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
   </url>
-
   <url>
-    <loc>https://repograbber.utilexa.site/about</loc>
-    <lastmod>2025-06-22</lastmod>
+    <loc>https://githubfolderdownloader.cv/es</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://githubfolderdownloader.cv/" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://githubfolderdownloader.cv/es" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://githubfolderdownloader.cv/fr" />
+    <xhtml:link rel="alternate" hreflang="hi" href="https://githubfolderdownloader.cv/hi" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://githubfolderdownloader.cv/de" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://githubfolderdownloader.cv/" />
+    <lastmod>2026-12-08</lastmod>
     <changefreq>weekly</changefreq>
+    <priority>1.0</priority>
+  </url>
+  <url>
+    <loc>https://githubfolderdownloader.cv/fr</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://githubfolderdownloader.cv/" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://githubfolderdownloader.cv/es" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://githubfolderdownloader.cv/fr" />
+    <xhtml:link rel="alternate" hreflang="hi" href="https://githubfolderdownloader.cv/hi" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://githubfolderdownloader.cv/de" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://githubfolderdownloader.cv/" />
+    <lastmod>2026-12-08</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>1.0</priority>
+  </url>
+  <url>
+    <loc>https://githubfolderdownloader.cv/hi</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://githubfolderdownloader.cv/" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://githubfolderdownloader.cv/es" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://githubfolderdownloader.cv/fr" />
+    <xhtml:link rel="alternate" hreflang="hi" href="https://githubfolderdownloader.cv/hi" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://githubfolderdownloader.cv/de" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://githubfolderdownloader.cv/" />
+    <lastmod>2026-12-08</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>1.0</priority>
+  </url>
+  <url>
+    <loc>https://githubfolderdownloader.cv/de</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://githubfolderdownloader.cv/" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://githubfolderdownloader.cv/es" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://githubfolderdownloader.cv/fr" />
+    <xhtml:link rel="alternate" hreflang="hi" href="https://githubfolderdownloader.cv/hi" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://githubfolderdownloader.cv/de" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://githubfolderdownloader.cv/" />
+    <lastmod>2026-12-08</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>1.0</priority>
+  </url>
+  <url>
+    <loc>https://githubfolderdownloader.cv/guide</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://githubfolderdownloader.cv/guide" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://githubfolderdownloader.cv/es/guide" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://githubfolderdownloader.cv/fr/guide" />
+    <xhtml:link rel="alternate" hreflang="hi" href="https://githubfolderdownloader.cv/hi/guide" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://githubfolderdownloader.cv/de/guide" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://githubfolderdownloader.cv/guide" />
+    <lastmod>2026-12-08</lastmod>
+    <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
-
   <url>
-    <loc>https://repograbber.utilexa.site/guide</loc>
-    <lastmod>2025-06-22</lastmod>
-    <changefreq>weekly</changefreq>
+    <loc>https://githubfolderdownloader.cv/es/guide</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://githubfolderdownloader.cv/guide" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://githubfolderdownloader.cv/es/guide" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://githubfolderdownloader.cv/fr/guide" />
+    <xhtml:link rel="alternate" hreflang="hi" href="https://githubfolderdownloader.cv/hi/guide" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://githubfolderdownloader.cv/de/guide" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://githubfolderdownloader.cv/guide" />
+    <lastmod>2026-12-08</lastmod>
+    <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
-
+  <url>
+    <loc>https://githubfolderdownloader.cv/fr/guide</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://githubfolderdownloader.cv/guide" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://githubfolderdownloader.cv/es/guide" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://githubfolderdownloader.cv/fr/guide" />
+    <xhtml:link rel="alternate" hreflang="hi" href="https://githubfolderdownloader.cv/hi/guide" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://githubfolderdownloader.cv/de/guide" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://githubfolderdownloader.cv/guide" />
+    <lastmod>2026-12-08</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://githubfolderdownloader.cv/hi/guide</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://githubfolderdownloader.cv/guide" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://githubfolderdownloader.cv/es/guide" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://githubfolderdownloader.cv/fr/guide" />
+    <xhtml:link rel="alternate" hreflang="hi" href="https://githubfolderdownloader.cv/hi/guide" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://githubfolderdownloader.cv/de/guide" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://githubfolderdownloader.cv/guide" />
+    <lastmod>2026-12-08</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://githubfolderdownloader.cv/de/guide</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://githubfolderdownloader.cv/guide" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://githubfolderdownloader.cv/es/guide" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://githubfolderdownloader.cv/fr/guide" />
+    <xhtml:link rel="alternate" hreflang="hi" href="https://githubfolderdownloader.cv/hi/guide" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://githubfolderdownloader.cv/de/guide" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://githubfolderdownloader.cv/guide" />
+    <lastmod>2026-12-08</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://githubfolderdownloader.cv/about</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://githubfolderdownloader.cv/about" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://githubfolderdownloader.cv/es/about" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://githubfolderdownloader.cv/fr/about" />
+    <xhtml:link rel="alternate" hreflang="hi" href="https://githubfolderdownloader.cv/hi/about" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://githubfolderdownloader.cv/de/about" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://githubfolderdownloader.cv/about" />
+    <lastmod>2026-12-08</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://githubfolderdownloader.cv/es/about</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://githubfolderdownloader.cv/about" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://githubfolderdownloader.cv/es/about" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://githubfolderdownloader.cv/fr/about" />
+    <xhtml:link rel="alternate" hreflang="hi" href="https://githubfolderdownloader.cv/hi/about" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://githubfolderdownloader.cv/de/about" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://githubfolderdownloader.cv/about" />
+    <lastmod>2026-12-08</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://githubfolderdownloader.cv/fr/about</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://githubfolderdownloader.cv/about" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://githubfolderdownloader.cv/es/about" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://githubfolderdownloader.cv/fr/about" />
+    <xhtml:link rel="alternate" hreflang="hi" href="https://githubfolderdownloader.cv/hi/about" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://githubfolderdownloader.cv/de/about" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://githubfolderdownloader.cv/about" />
+    <lastmod>2026-12-08</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://githubfolderdownloader.cv/hi/about</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://githubfolderdownloader.cv/about" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://githubfolderdownloader.cv/es/about" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://githubfolderdownloader.cv/fr/about" />
+    <xhtml:link rel="alternate" hreflang="hi" href="https://githubfolderdownloader.cv/hi/about" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://githubfolderdownloader.cv/de/about" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://githubfolderdownloader.cv/about" />
+    <lastmod>2026-12-08</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://githubfolderdownloader.cv/de/about</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://githubfolderdownloader.cv/about" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://githubfolderdownloader.cv/es/about" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://githubfolderdownloader.cv/fr/about" />
+    <xhtml:link rel="alternate" hreflang="hi" href="https://githubfolderdownloader.cv/hi/about" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://githubfolderdownloader.cv/de/about" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://githubfolderdownloader.cv/about" />
+    <lastmod>2026-12-08</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://githubfolderdownloader.cv/contact</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://githubfolderdownloader.cv/contact" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://githubfolderdownloader.cv/es/contact" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://githubfolderdownloader.cv/fr/contact" />
+    <xhtml:link rel="alternate" hreflang="hi" href="https://githubfolderdownloader.cv/hi/contact" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://githubfolderdownloader.cv/de/contact" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://githubfolderdownloader.cv/contact" />
+    <lastmod>2026-12-08</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.4</priority>
+  </url>
+  <url>
+    <loc>https://githubfolderdownloader.cv/es/contact</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://githubfolderdownloader.cv/contact" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://githubfolderdownloader.cv/es/contact" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://githubfolderdownloader.cv/fr/contact" />
+    <xhtml:link rel="alternate" hreflang="hi" href="https://githubfolderdownloader.cv/hi/contact" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://githubfolderdownloader.cv/de/contact" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://githubfolderdownloader.cv/contact" />
+    <lastmod>2026-12-08</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.4</priority>
+  </url>
+  <url>
+    <loc>https://githubfolderdownloader.cv/fr/contact</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://githubfolderdownloader.cv/contact" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://githubfolderdownloader.cv/es/contact" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://githubfolderdownloader.cv/fr/contact" />
+    <xhtml:link rel="alternate" hreflang="hi" href="https://githubfolderdownloader.cv/hi/contact" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://githubfolderdownloader.cv/de/contact" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://githubfolderdownloader.cv/contact" />
+    <lastmod>2026-12-08</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.4</priority>
+  </url>
+  <url>
+    <loc>https://githubfolderdownloader.cv/hi/contact</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://githubfolderdownloader.cv/contact" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://githubfolderdownloader.cv/es/contact" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://githubfolderdownloader.cv/fr/contact" />
+    <xhtml:link rel="alternate" hreflang="hi" href="https://githubfolderdownloader.cv/hi/contact" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://githubfolderdownloader.cv/de/contact" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://githubfolderdownloader.cv/contact" />
+    <lastmod>2026-12-08</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.4</priority>
+  </url>
+  <url>
+    <loc>https://githubfolderdownloader.cv/de/contact</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://githubfolderdownloader.cv/contact" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://githubfolderdownloader.cv/es/contact" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://githubfolderdownloader.cv/fr/contact" />
+    <xhtml:link rel="alternate" hreflang="hi" href="https://githubfolderdownloader.cv/hi/contact" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://githubfolderdownloader.cv/de/contact" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://githubfolderdownloader.cv/contact" />
+    <lastmod>2026-12-08</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.4</priority>
+  </url>
+  <url>
+    <loc>https://githubfolderdownloader.cv/privacy-policy</loc>
+    <lastmod>2026-12-08</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.3</priority>
+  </url>
+  <url>
+    <loc>https://githubfolderdownloader.cv/terms</loc>
+    <lastmod>2026-12-08</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.3</priority>
+  </url>
+  <url>
+    <loc>https://githubfolderdownloader.cv/disclaimer</loc>
+    <lastmod>2026-12-08</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.3</priority>
+  </url>
 </urlset>

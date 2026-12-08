@@ -1,5 +1,7 @@
 
 import { useState, useEffect } from 'react';
+import { useTranslation } from '@/i18n';
+
 import { GitHubContent } from '@/hooks/useGitHubApi';
 import { Card, CardContent, CardHeader } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
@@ -16,6 +18,7 @@ interface FilePreviewProps {
 }
 
 export function FilePreview({ file, isOpen, onClose, onDownload }: FilePreviewProps) {
+  const t = useTranslation();
   const [content, setContent] = useState<string>('');
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -37,7 +40,7 @@ export function FilePreview({ file, isOpen, onClose, onDownload }: FilePreviewPr
       
       const response = await fetch(file.download_url);
       if (!response.ok) {
-        throw new Error('Failed to fetch file content');
+        throw new Error(t.errors.fetchFileContent);
       }
       
       if (isBinaryFile(extension)) {
@@ -48,7 +51,7 @@ export function FilePreview({ file, isOpen, onClose, onDownload }: FilePreviewPr
         setContent(text);
       }
     } catch (err) {
-      setError(err instanceof Error ? err.message : 'Failed to load file');
+      setError(err instanceof Error ? err.message : t.errors.loadFile);
     } finally {
       setLoading(false);
     }
@@ -125,7 +128,7 @@ export function FilePreview({ file, isOpen, onClose, onDownload }: FilePreviewPr
             className="max-w-full max-h-96 object-contain rounded-md shadow-lg"
             onError={(e) => {
               (e.target as HTMLImageElement).style.display = 'none';
-              setError('Failed to load image preview');
+              setError(t.errors.loadImage);
             }}
           />
           <p className="text-sm text-muted-foreground mt-2">{file.name}</p>
@@ -140,9 +143,9 @@ export function FilePreview({ file, isOpen, onClose, onDownload }: FilePreviewPr
             src={file.download_url!} 
             controls
             className="max-w-full max-h-96 rounded-md shadow-lg"
-            onError={() => setError('Failed to load video preview')}
+            onError={() => setError(t.errors.loadVideo)}
           >
-            Your browser does not support the video tag.
+            {t.explorer.videoUnsupported}
           </video>
           <p className="text-sm text-muted-foreground mt-2">{file.name}</p>
         </div>
@@ -159,9 +162,9 @@ export function FilePreview({ file, isOpen, onClose, onDownload }: FilePreviewPr
             src={file.download_url!} 
             controls
             className="mt-4"
-            onError={() => setError('Failed to load audio preview')}
+            onError={() => setError(t.errors.loadAudio)}
           >
-            Your browser does not support the audio tag.
+            {t.explorer.audioUnsupported}
           </audio>
           <p className="text-sm text-muted-foreground mt-2">{file.name}</p>
         </div>
@@ -176,10 +179,10 @@ export function FilePreview({ file, isOpen, onClose, onDownload }: FilePreviewPr
         </div>
         <h3 className="font-medium text-lg mb-2">{file.name}</h3>
         <p className="text-sm text-muted-foreground mb-4">
-          Binary file ({Math.round(file.size / 1024)}KB)
+          {t.explorer.binaryFile(Math.round(file.size / 1024))}
         </p>
         <p className="text-sm text-muted-foreground text-center">
-          This file type cannot be previewed as text. Click download to save the file.
+          {t.explorer.binaryNoPreview}
         </p>
       </div>
     );
@@ -230,7 +233,7 @@ export function FilePreview({ file, isOpen, onClose, onDownload }: FilePreviewPr
           <ScrollArea className="h-full">
             {loading ? (
               <div className="flex items-center justify-center h-full">
-                <div className="text-muted-foreground">Loading file content...</div>
+                <div className="text-muted-foreground">{t.explorer.loadingFile}</div>
               </div>
             ) : error ? (
               <div className="flex items-center justify-center h-full">

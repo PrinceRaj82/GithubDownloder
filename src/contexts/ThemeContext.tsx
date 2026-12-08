@@ -27,11 +27,19 @@ export function ThemeProvider({
   storageKey = 'repo-explorer-theme',
   ...props
 }: ThemeProviderProps) {
-  const [theme, setTheme] = useState<Theme>(
-    () => (localStorage.getItem(storageKey) as Theme) || defaultTheme
-  );
+  // Start with the default on both server and client to avoid a hydration
+  // mismatch, then load the saved theme from localStorage after mount.
+  const [theme, setTheme] = useState<Theme>(defaultTheme);
+  const [mounted, setMounted] = useState(false);
 
   useEffect(() => {
+    const stored = localStorage.getItem(storageKey) as Theme | null;
+    if (stored) setTheme(stored);
+    setMounted(true);
+  }, [storageKey]);
+
+  useEffect(() => {
+    if (!mounted) return;
     const root = window.document.documentElement;
     root.classList.remove('light', 'dark');
 
@@ -45,7 +53,7 @@ export function ThemeProvider({
     }
     
     localStorage.setItem(storageKey, theme);
-  }, [theme, storageKey]);
+  }, [theme, storageKey, mounted]);
 
   // Listen for system theme changes
   useEffect(() => {

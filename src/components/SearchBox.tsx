@@ -5,6 +5,8 @@ import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader } from '@/components/ui/card';
 import { Search, Loader2 } from 'lucide-react';
 import { useIsMobile } from '@/hooks/use-mobile';
+import { useTranslation } from '@/i18n';
+
 
 interface SearchBoxProps {
   url: string;
@@ -24,13 +26,14 @@ export function SearchBox({
   showCard = true 
 }: SearchBoxProps) {
   const isMobile = useIsMobile();
+  const t = useTranslation();
 
   const SearchContent = () => (
     <div className="search-container p-0 sm:p-4 animate-fade-in">
       <div className="flex flex-col gap-2">
         <Input
           type="text"
-          placeholder="Enter GitHub URL (e.g., https://github.com/user/repo)"
+          placeholder={t.explorer.placeholder}
           value={url}
           onChange={(e) => onUrlChange(e.target.value)}
           className="search-input flex-grow text-base"
@@ -44,12 +47,12 @@ export function SearchBox({
           {isLoading ? (
             <>
               <Loader2 className="mr-2 h-4 w-4 animate-spin" />
-              Loading...
+              {t.explorer.loading}
             </>
           ) : (
             <>
               <Search className="mr-2 h-4 w-4" />
-              Explore
+              {t.explorer.explore}
             </>
           )}
         </Button>

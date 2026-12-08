@@ -1,16 +1,6 @@
+import NotFound from "@/views/NotFound";
 
-import { Navbar } from "@/components/layout/Navbar";
-import { Footer } from "@/components/layout/Footer";
-import NotFound from "../pages/NotFound";
-
+// The original SPA rendered the 404 view on its own (no Navbar/Footer)
 export default function NotFoundPage() {
-  return (
-    <div className="flex flex-col min-h-screen">
-      <Navbar />
-      <main className="flex-1">
-        <NotFound />
-      </main>
-      <Footer />
-    </div>
-  );
+  return <NotFound />;
 }

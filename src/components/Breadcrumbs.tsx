@@ -2,6 +2,8 @@
 import { Button } from '@/components/ui/button';
 import { ScrollArea } from '@/components/ui/scroll-area';
 import { Github } from 'lucide-react';
+import { useTranslation } from '@/i18n';
+
 
 interface BreadcrumbItem {
   name: string;
@@ -14,6 +16,7 @@ interface BreadcrumbsProps {
 }
 
 export function Breadcrumbs({ breadcrumbs, onNavigate }: BreadcrumbsProps) {
+  const t = useTranslation();
   if (breadcrumbs.length === 0) return null;
 
   return (
@@ -27,7 +30,7 @@ export function Breadcrumbs({ breadcrumbs, onNavigate }: BreadcrumbsProps) {
             onClick={() => onNavigate('')}
           >
             <Github className="h-4 w-4 mr-1 text-accent" />
-            <span>Root</span>
+            <span>{t.explorer.root}</span>
           </Button>
           
           {breadcrumbs.map((crumb, index) => (

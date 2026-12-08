@@ -72,9 +72,9 @@ export function formatNumber(num: number): string {
 }
 
 // Function to format date for display
-export function formatDate(dateString: string): string {
+export function formatDate(dateString: string, locale: string = 'en-US'): string {
   const date = new Date(dateString);
-  return new Intl.DateTimeFormat('en-US', { 
+  return new Intl.DateTimeFormat(locale, { 
     year: 'numeric', 
     month: 'short', 
     day: 'numeric' 

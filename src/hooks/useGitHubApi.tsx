@@ -1,6 +1,7 @@
 
 import { useState } from 'react';
 import { parseGitHubUrl } from '@/utils/gitHubUtils';
+import { useTranslation } from '@/i18n';
 
 // Define types for GitHub API responses
 export interface GitHubRepo {
@@ -45,6 +46,7 @@ type GitHubApiResult<T> = {
 };
 
 export function useGitHubApi() {
+  const t = useTranslation();
   const [repoResult, setRepoResult] = useState<GitHubApiResult<GitHubRepo>>({
     data: null,
     loading: false,
@@ -69,14 +71,14 @@ export function useGitHubApi() {
     try {
       const { owner, repo } = parseGitHubUrl(url);
       if (!owner || !repo) {
-        throw new Error('Invalid GitHub URL');
+        throw new Error(t.errors.invalidUrl);
       }
 
       const response = await fetch(`https://api.github.com/repos/${owner}/${repo}`);
       
       if (!response.ok) {
         const errorData = await response.json() as GitHubApiError;
-        throw new Error(errorData.message || 'Failed to fetch repository');
+        throw new Error(errorData.message || t.errors.fetchRepo);
       }
       
       const data = await response.json() as GitHubRepo;
@@ -86,7 +88,7 @@ export function useGitHubApi() {
       setRepoResult({ 
         data: null, 
         loading: false, 
-        error: error instanceof Error ? error.message : 'An unknown error occurred' 
+        error: error instanceof Error ? error.message : t.errors.unknown 
       });
       return null;
     }
@@ -98,7 +100,7 @@ export function useGitHubApi() {
     try {
       const { owner, repo } = parseGitHubUrl(url);
       if (!owner || !repo) {
-        throw new Error('Invalid GitHub URL');
+        throw new Error(t.errors.invalidUrl);
       }
 
       const apiUrl = `https://api.github.com/repos/${owner}/${repo}/contents/${path}`;
@@ -106,7 +108,7 @@ export function useGitHubApi() {
       
       if (!response.ok) {
         const errorData = await response.json() as GitHubApiError;
-        throw new Error(errorData.message || 'Failed to fetch contents');
+        throw new Error(errorData.message || t.errors.fetchContents);
       }
       
       const data = await response.json() as GitHubContent[];
@@ -116,7 +118,7 @@ export function useGitHubApi() {
       setContentsResult({ 
         data: null, 
         loading: false, 
-        error: error instanceof Error ? error.message : 'An unknown error occurred' 
+        error: error instanceof Error ? error.message : t.errors.unknown 
       });
       return null;
     }
@@ -128,7 +130,7 @@ export function useGitHubApi() {
     try {
       const { owner, repo, path } = parseGitHubUrl(url);
       if (!owner || !repo || !path) {
-        throw new Error('Invalid GitHub file URL');
+        throw new Error(t.errors.invalidFileUrl);
       }
 
       const apiUrl = `https://api.github.com/repos/${owner}/${repo}/contents/${path}`;
@@ -136,7 +138,7 @@ export function useGitHubApi() {
       
       if (!response.ok) {
         const errorData = await response.json() as GitHubApiError;
-        throw new Error(errorData.message || 'Failed to fetch file');
+        throw new Error(errorData.message || t.errors.fetchFile);
       }
       
       const data = await response.json() as GitHubContent;
@@ -146,7 +148,7 @@ export function useGitHubApi() {
       setFileResult({ 
         data: null, 
         loading: false, 
-        error: error instanceof Error ? error.message : 'An unknown error occurred' 
+        error: error instanceof Error ? error.message : t.errors.unknown 
       });
       return null;
     }

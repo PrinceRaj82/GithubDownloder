@@ -5,6 +5,7 @@ import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle }
 import { Badge } from '@/components/ui/badge';
 import { Star, GitFork, Calendar, Users, Code, ArrowLeft } from 'lucide-react';
 import { Button } from '@/components/ui/button';
+import { useTranslation, useLocale, intlLocales } from '@/i18n';
 
 // Extend the GitHubRepo interface to include optional properties mentioned in errors
 interface EnhancedGitHubRepo extends GitHubRepo {
@@ -19,6 +20,8 @@ interface RepositoryCardProps {
 }
 
 export function RepositoryCard({ repo, onBack }: RepositoryCardProps) {
+  const t = useTranslation();
+  const intlLocale = intlLocales[useLocale()];
   return (
     <Card className="w-full border border-border/40 bg-card animate-fade-in">
       {onBack && (
@@ -30,7 +33,7 @@ export function RepositoryCard({ repo, onBack }: RepositoryCardProps) {
             className="gap-1 text-muted-foreground hover:text-foreground"
           >
             <ArrowLeft className="h-4 w-4" />
-            Back to search
+            {t.explorer.backToSearch}
           </Button>
         </div>
       )}
@@ -58,7 +61,7 @@ export function RepositoryCard({ repo, onBack }: RepositoryCardProps) {
           </div>
         </div>
         <CardDescription className="line-clamp-2 mt-2">
-          {repo.description || "No description available"}
+          {repo.description || t.explorer.noDescription}
         </CardDescription>
       </CardHeader>
       <CardContent className="pb-2">
@@ -78,21 +81,21 @@ export function RepositoryCard({ repo, onBack }: RepositoryCardProps) {
       </CardContent>
       <CardFooter className="pt-2 flex-wrap">
         <div className="flex flex-wrap items-center gap-4 text-sm w-full">
-          <div className="flex items-center gap-1" title={`${repo.stargazers_count} stars`}>
+          <div className="flex items-center gap-1" title={t.explorer.stars(repo.stargazers_count)}>
             <Star className="h-4 w-4 text-accent" />
             <span>{formatNumber(repo.stargazers_count)}</span>
           </div>
-          <div className="flex items-center gap-1" title={`${repo.forks_count} forks`}>
+          <div className="flex items-center gap-1" title={t.explorer.forks(repo.forks_count)}>
             <GitFork className="h-4 w-4 text-primary" />
             <span>{formatNumber(repo.forks_count)}</span>
           </div>
-          <div className="flex items-center gap-1" title={`${repo.watchers_count || 0} watchers`}>
+          <div className="flex items-center gap-1" title={t.explorer.watchers(repo.watchers_count || 0)}>
             <Users className="h-4 w-4 text-primary" />
             <span>{formatNumber(repo.watchers_count || 0)}</span>
           </div>
-          <div className="flex items-center gap-1 ml-auto" title={`Last updated: ${new Date(repo.updated_at).toLocaleDateString()}`}>
+          <div className="flex items-center gap-1 ml-auto" title={t.explorer.lastUpdated(new Date(repo.updated_at).toLocaleDateString(intlLocale))}>
             <Calendar className="h-4 w-4 text-muted-foreground" />
-            <span className="text-muted-foreground">{formatDate(repo.updated_at)}</span>
+            <span className="text-muted-foreground">{formatDate(repo.updated_at, intlLocale)}</span>
           </div>
         </div>
       </CardFooter>

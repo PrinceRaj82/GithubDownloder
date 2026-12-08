@@ -9,79 +9,66 @@ import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
 import { Github, Download, FileIcon, FolderIcon } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { Link } from "react-router-dom";
-import { Helmet } from "react-helmet-async";
+import Link from "next/link";
+import { useTranslation } from "@/i18n";
+import { Seo } from "@/components/Seo";
 
 export default function About() {
+  const t = useTranslation();
   return (
     <>
-      <Helmet>
-        <title>About | RepoGrabber</title>
-        <meta
-          name="description"
-          content="Learn more about RepoGrabber and our mission."
-        />
-        <link rel="canonical" href="https://repograbber.utilexa.site/about" />
-      </Helmet>
+      <Seo title={t.about.metaTitle} description={t.about.metaDescription} path="/about" />
       <div className="flex flex-col min-h-screen">
         <Navbar />
         <main className="flex-1 container py-8" role="main">
           <div className="max-w-4xl mx-auto space-y-8">
             <header className="space-y-2">
               <h1 className="text-4xl font-bold tracking-tighter">
-                About RepoGrabber
+                {t.about.title}
               </h1>
               <p className="text-xl text-muted-foreground">
-                A simple tool for downloading GitHub repositories, folders, and
-                files without Git
+                {t.about.subtitle}
               </p>
             </header>
 
             <Card>
               <CardHeader>
-                <CardTitle>What is RepoGrabber?</CardTitle>
+                <CardTitle>{t.about.whatTitle}</CardTitle>
                 <CardDescription>
-                  Your one-stop solution for easily downloading GitHub content
+                  {t.about.whatDesc}
                 </CardDescription>
               </CardHeader>
               <CardContent className="space-y-4">
                 <p>
-                  RepoGrabber is a lightweight, frontend-only tool designed to
-                  make downloading GitHub content easier for everyone. Whether
-                  you need to grab an entire repository, a specific folder, or
-                  just a single file, RepoGrabber simplifies the process without
-                  requiring any authentication or complex setup.
+                  {t.about.whatP1}
                 </p>
 
                 <p>
-                  Built with simplicity in mind, RepoGrabber provides an
-                  intuitive interface that works across all devices. Just paste
-                  a GitHub URL, navigate through the repository structure, and
-                  download what you need with a single click.
+                  {t.about.whatP2}
                 </p>
 
                 <nav
                   className="flex flex-wrap gap-3 mt-4"
-                  aria-label="Quick actions"
+                  aria-label={t.about.quickActions}
                 >
                   <Button asChild>
                     <Link
-                      to="/"
+                      href="/"
                       className="gap-2"
-                      aria-label="Try RepoGrabber now"
+                      aria-label={t.about.tryNowAria}
                     >
                       <Download className="h-4 w-4" aria-hidden="true" />
-                      Try It Now
+                      {t.about.tryNow}
                     </Link>
                   </Button>
                   <Button variant="outline" asChild>
                     <Link
-                      to="/guide"
+                      href="/guide"
                       className="gap-2"
-                      aria-label="View user guide"
+                      aria-label={t.about.viewGuideAria}
                     >
                       <FileIcon className="h-4 w-4" aria-hidden="true" />
-                      View Guide
+                      {t.about.viewGuide}
                     </Link>
                   </Button>
                 </nav>
@@ -90,7 +77,7 @@ export default function About() {
 
             <section aria-labelledby="features-grid-heading">
               <h2 id="features-grid-heading" className="sr-only">
-                Key Features
+                {t.about.keyFeatures}
               </h2>
               <div className="grid gap-6 md:grid-cols-3" role="list">
                 <Card>
@@ -99,14 +86,12 @@ export default function About() {
                       <Github className="h-5 w-5 text-primary" />
                     </div>
                     <CardTitle className="text-xl">
-                      Repository Downloads
+                      {t.about.repoTitle}
                     </CardTitle>
                   </CardHeader>
                   <CardContent>
                     <p className="text-muted-foreground">
-                      Download entire repositories with a single click. Perfect
-                      for getting started with new projects or studying
-                      codebases.
+                      {t.about.repoDesc}
                     </p>
                   </CardContent>
                 </Card>
@@ -116,13 +101,11 @@ export default function About() {
                     <div className="h-10 w-10 rounded-full bg-primary/10 flex items-center justify-center mb-2">
                       <FolderIcon className="h-5 w-5 text-primary" />
                     </div>
-                    <CardTitle className="text-xl">Folder Downloads</CardTitle>
+                    <CardTitle className="text-xl">{t.about.folderTitle}</CardTitle>
                   </CardHeader>
                   <CardContent>
                     <p className="text-muted-foreground">
-                      Only interested in specific parts of a project? Navigate
-                      to any folder and download just what you need, compressed
-                      into a convenient zip file.
+                      {t.about.folderDesc}
                     </p>
                   </CardContent>
                 </Card>
@@ -132,13 +115,11 @@ export default function About() {
                     <div className="h-10 w-10 rounded-full bg-primary/10 flex items-center justify-center mb-2">
                       <FileIcon className="h-5 w-5 text-primary" />
                     </div>
-                    <CardTitle className="text-xl">File Downloads</CardTitle>
+                    <CardTitle className="text-xl">{t.about.fileTitle}</CardTitle>
                   </CardHeader>
                   <CardContent>
                     <p className="text-muted-foreground">
-                      Need just a single file? RepoGrabber makes it easy to
-                      download individual files without having to clone the
-                      entire repository.
+                      {t.about.fileDesc}
                     </p>
                   </CardContent>
                 </Card>
@@ -148,34 +129,26 @@ export default function About() {
             <section aria-labelledby="how-it-works-heading">
               <Card>
                 <CardHeader>
-                  <CardTitle id="how-it-works-heading">How It Works</CardTitle>
+                  <CardTitle id="how-it-works-heading">{t.about.howTitle}</CardTitle>
                 </CardHeader>
                 <CardContent className="space-y-4">
                   <p>
-                    RepoGrabber uses the GitHub REST API to fetch repository
-                    information and content. It's entirely frontend-based,
-                    running in your browser without requiring a backend server.
-                    This makes it fast, secure, and easy to use.
+                    {t.about.howP1}
                   </p>
 
                   <p>
-                    For repositories and large folders, RepoGrabber leverages
-                    GitHub's native zip download functionality. For individual
-                    files and smaller folders, it fetches and packages content
-                    on-demand using JSZip.
+                    {t.about.howP2}
                   </p>
 
                   <p>
-                    Your recent downloads are stored locally in your browser
-                    using localStorage, making it easy to access your frequently
-                    used repositories without having to search for them again.
+                    {t.about.howP3}
                   </p>
 
                   <div className="flex justify-center mt-4">
                     <Button asChild variant="outline">
-                      <Link to="/guide" className="gap-2">
+                      <Link href="/guide" className="gap-2">
                         <FileIcon className="h-4 w-4" />
-                        Read the Full Guide
+                        {t.about.readGuide}
                       </Link>
                     </Button>
                   </div>
@@ -187,7 +160,7 @@ export default function About() {
               <Card>
                 <CardHeader>
                   <CardTitle id="why-use-heading">
-                    Why Use RepoGrabber?
+                    {t.about.whyTitle}
                   </CardTitle>
                 </CardHeader>
                 <CardContent className="space-y-4">
@@ -197,10 +170,9 @@ export default function About() {
                         <Download className="h-3 w-3 text-primary" />
                       </div>
                       <div>
-                        <h3 className="font-medium">No Git Required</h3>
+                        <h3 className="font-medium">{t.about.noGitTitle}</h3>
                         <p className="text-sm text-muted-foreground">
-                          Download repositories without installing Git or
-                          learning Git commands
+                          {t.about.noGitDesc}
                         </p>
                       </div>
                     </div>
@@ -210,10 +182,9 @@ export default function About() {
                         <Download className="h-3 w-3 text-primary" />
                       </div>
                       <div>
-                        <h3 className="font-medium">Selective Downloads</h3>
+                        <h3 className="font-medium">{t.about.selectiveTitle}</h3>
                         <p className="text-sm text-muted-foreground">
-                          Only download the parts of a repository you actually
-                          need
+                          {t.about.selectiveDesc}
                         </p>
                       </div>
                     </div>
@@ -223,10 +194,9 @@ export default function About() {
                         <Download className="h-3 w-3 text-primary" />
                       </div>
                       <div>
-                        <h3 className="font-medium">No Authentication</h3>
+                        <h3 className="font-medium">{t.about.noAuthTitle}</h3>
                         <p className="text-sm text-muted-foreground">
-                          Access public repositories without creating a GitHub
-                          account
+                          {t.about.noAuthDesc}
                         </p>
                       </div>
                     </div>
@@ -236,10 +206,9 @@ export default function About() {
                         <Download className="h-3 w-3 text-primary" />
                       </div>
                       <div>
-                        <h3 className="font-medium">Mobile Friendly</h3>
+                        <h3 className="font-medium">{t.about.mobileTitle}</h3>
                         <p className="text-sm text-muted-foreground">
-                          Download GitHub content from any device, including
-                          smartphones and tablets
+                          {t.about.mobileDesc}
                         </p>
                       </div>
                     </div>
@@ -247,9 +216,9 @@ export default function About() {
 
                   <div className="flex justify-center mt-6">
                     <Button asChild>
-                      <Link to="/" className="gap-2">
+                      <Link href="/" className="gap-2">
                         <Download className="h-4 w-4" />
-                        Start Using RepoGrabber Now
+                        {t.about.startNow}
                       </Link>
                     </Button>
                   </div>
